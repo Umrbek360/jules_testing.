@@ -1,0 +1,3 @@
+## 2025-05-12 - [Interactive Feedback for Clipboard Actions]
+**Learning:** When implementing a "Copy to Clipboard" feature, providing immediate visual feedback (e.g., changing button text to "Copied!") is essential for visual users. To ensure accessibility for screen reader users, this state change should be accompanied by an updated `aria-label` or, ideally, an `aria-live="polite"` region to announce the success of the action.
+**Action:** Always update accessibility attributes (like `aria-label` or `aria-live` regions) when performing asynchronous UI state changes to maintain parity between visual and non-visual experiences.
