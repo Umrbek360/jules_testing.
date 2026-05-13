@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umrbek Obdullayev - Portfolio</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px; background: #fff; color: #333; }
+        header { border-bottom: 1px solid #ccc; padding-bottom: 20px; margin-bottom: 20px; }
+        h1 { margin-bottom: 0; }
+        .roles { color: #666; font-style: italic; }
+        main { min-height: 400px; }
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+        *:focus-visible {
+            outline: 3px solid #005fcc;
+            outline-offset: 2px;
+        }
+        #copy-email-btn {
+            margin-left: 10px;
+            cursor: pointer;
+            padding: 2px 8px;
+            font-size: 0.9em;
+            background: #eee;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        #copy-email-btn:hover { background: #ddd; }
+        #copy-email-btn:active { background: #ccc; }
+
+        @media (prefers-color-scheme: dark) {
+            body { background: #1a1a1a; color: #e0e0e0; }
+            header { border-bottom-color: #444; }
+            .roles { color: #aaa; }
+            #copy-email-btn { background: #333; border-color: #555; color: #e0e0e0; }
+            #copy-email-btn:hover { background: #444; }
+            #copy-email-btn:active { background: #555; }
+            a { color: #8ab4f8; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
+        <h1>Umrbek Obdullayev</h1>
+        <p class="roles">IT Student | Senior Developer</p>
+        <nav aria-label="Main navigation">
+            <ul style="list-style: none; padding: 0; display: flex; gap: 20px;">
+                <li><a href="#projects">Loyihalar</a></li>
+                <li><a href="#skills">Ko'nikmalar</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+        <section>
+            <h2>Welcome to my portfolio</h2>
+            <p>I am Umrbek, an IT student and a Senior Developer with a passion for building great user experiences.</p>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <ul>
+                <li>
+                    <strong>AI Dashboard</strong>: A real-time data visualization tool for monitoring AI model performance.
+                </li>
+                <li>
+                    <strong>Cloud Infrastructure</strong>: Automated deployment scripts for scalable cloud environments.
+                </li>
+            </ul>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <ul>
+                <li>Full-stack Development (JavaScript, Python, Go)</li>
+                <li>Cloud Computing (AWS, GCP)</li>
+                <li>UX/UI Design Principles</li>
+                <li>Agile Methodologies</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>
+                Email: <span id="email-address">umrbek.obdullayev@example.com</span>
+                <button
+                    id="copy-email-btn"
+                    aria-label="Copy email address"
+                >
+                    Copy
+                </button>
+            </p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Umrbek Obdullayev</p>
+    </footer>
+    <script>
+        const copyBtn = document.getElementById('copy-email-btn');
+        const emailSpan = document.getElementById('email-address');
+
+        copyBtn.addEventListener('click', () => {
+            const email = emailSpan.textContent;
+            navigator.clipboard.writeText(email).then(() => {
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = 'Copied!';
+                copyBtn.setAttribute('aria-label', 'Email address copied');
+
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                    copyBtn.setAttribute('aria-label', 'Copy email address');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        });
+    </script>
+</body>
+</html>
