@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umrbek Obdullayev - Portfolio</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px;
+            background: #fff; color: #333;
+        }
+        header { border-bottom: 1px solid #ccc; padding-bottom: 20px; margin-bottom: 20px; }
+        h1 { margin-bottom: 0; }
+        .roles { color: #666; font-style: italic; }
+        main { min-height: 400px; }
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px; z-index: 100; transition: top 0.3s;
+        }
+        .skip-link:focus { top: 0; }
+        *:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
+
+        nav ul { list-style: none; padding: 0; display: flex; gap: 20px; }
+        nav ul li a { transition: color 0.2s ease, text-decoration 0.2s ease; text-decoration: none; color: #005fcc; }
+        nav ul li a:hover { text-decoration: underline; }
+        nav ul li a.active { font-weight: bold; text-decoration: underline; }
+
+        #copy-email-btn {
+            margin-left: 10px; cursor: pointer; padding: 2px 8px; font-size: 0.9em;
+            background: #eee; border: 1px solid #ccc; border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        #copy-email-btn:hover { background: #ddd; }
+        #copy-email-btn.success { background-color: #28a745; color: white; border-color: #28a745; }
+        .copy-feedback { margin-left: 10px; color: #28a745; font-weight: bold; font-size: 0.9em; }
+
+        @media (prefers-color-scheme: dark) {
+            body { background: #1a1a1a; color: #e0e0e0; }
+            header { border-bottom-color: #444; }
+            .roles { color: #aaa; }
+            #copy-email-btn { background: #333; border-color: #555; color: #e0e0e0; }
+            #copy-email-btn:hover { background: #444; }
+            #copy-email-btn.success { background-color: #218838; border-color: #218838; color: white; }
+            a { color: #8ab4f8; }
+            nav ul li a { color: #8ab4f8; }
+            .copy-feedback { color: #81c784; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Asosiy mazmunga o'tish</a>
+    <header>
+        <h1>Umrbek Obdullayev</h1>
+        <p class="roles">IT talabasi | Senior dasturchi</p>
+        <nav aria-label="Asosiy navigatsiya">
+            <ul>
+                <li><a href="#projects">Loyihalar</a></li>
+                <li><a href="#skills">Ko'nikmalar</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+        <section>
+            <h2>Portfolioyimga xush kelibsiz</h2>
+            <p>Men Umrbekman, IT talabasi va Senior dasturchiman.</p>
+        </section>
+
+        <section id="projects">
+            <h2>Loyihalar</h2>
+            <ul>
+                <li><strong>AI Dashboard</strong>: Real vaqtdagi ma'lumotlarni vizuallashtirish.</li>
+                <li><strong>Cloud Infra</strong>: Avtomatlashtirilgan deployment skriptlari.</li>
+            </ul>
+        </section>
+
+        <section id="skills">
+            <h2>Ko'nikmalar</h2>
+            <ul>
+                <li>Full-stack (JS, Python, Go)</li>
+                <li>Cloud (AWS, GCP)</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Aloqa</h2>
+            <p>Email: <span id="email-address">umrbek.obdullayev@example.com</span>
+                <button id="copy-email-btn" aria-label="Emailni nusxalash" title="Emailni nusxalash" aria-live="polite">Nusxalash</button>
+            </p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Umrbek Obdullayev</p>
+    </footer>
+    <script>
+        const copyBtn = document.getElementById('copy-email-btn');
+        const emailSpan = document.getElementById('email-address');
+
+        copyBtn.addEventListener('click', () => {
+            const originalText = copyBtn.textContent;
+            navigator.clipboard.writeText(emailSpan.textContent).then(() => {
+                copyBtn.textContent = 'Nusxalandi!';
+                copyBtn.classList.add('success');
+                copyBtn.setAttribute('aria-label', 'Nusxalandi!');
+
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                    copyBtn.classList.remove('success');
+                    copyBtn.setAttribute('aria-label', 'Emailni nusxalash');
+                }, 2000);
+            });
+        });
+
+        const navLinks = document.querySelectorAll('nav ul li a');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        const isActive = link.getAttribute('href') === `#${entry.target.id}`;
+                        link.classList.toggle('active', isActive);
+                        if (isActive) {
+                            link.setAttribute('aria-current', 'page');
+                        } else {
+                            link.removeAttribute('aria-current');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0, rootMargin: '-20% 0px -70% 0px' });
+        document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+    </script>
+</body>
+</html>
