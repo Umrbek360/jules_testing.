@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Umrbek Obdullayev - Portfolio</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 20px;
+            background: #fff; color: #333;
+        }
+        header { border-bottom: 1px solid #ccc; padding-bottom: 20px; margin-bottom: 20px; }
+        h1 { margin-bottom: 0; }
+        .roles { color: #666; font-style: italic; }
+        main { min-height: 400px; }
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: white;
+            padding: 8px; z-index: 100; transition: top 0.3s;
+        }
+        .skip-link:focus { top: 0; }
+        *:focus-visible { outline: 3px solid #005fcc; outline-offset: 2px; }
+
+        #email-address { text-decoration: underline; color: #005fcc; }
+
+        nav ul { list-style: none; padding: 0; display: flex; gap: 20px; }
+        nav ul li a { transition: color 0.2s ease, text-decoration 0.2s ease; text-decoration: none; color: #005fcc; }
+        nav ul li a:hover { text-decoration: underline; }
+        nav ul li a.active { font-weight: bold; text-decoration: underline; }
+
+        #copy-email-btn {
+            margin-left: 10px; cursor: pointer; padding: 2px 8px; font-size: 0.9em;
+            background: #eee; border: 1px solid #ccc; border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        #copy-email-btn:hover { background: #ddd; }
+        #copy-email-btn.success { background-color: #28a745; color: white; border-color: #28a745; }
+        .copy-feedback { margin-left: 10px; color: #28a745; font-weight: bold; font-size: 0.9em; }
+
+        .section-link {
+            font-size: 0.7em;
+            text-decoration: none;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+        h2:hover .section-link, .section-link:focus {
+            opacity: 1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            body { background: #1a1a1a; color: #e0e0e0; }
+            header { border-bottom-color: #444; }
+            .roles { color: #aaa; }
+            *:focus-visible { outline-color: #8ab4f8; }
+            #copy-email-btn { background: #333; border-color: #555; color: #e0e0e0; }
+            #copy-email-btn:hover { background: #444; }
+            #copy-email-btn.success { background-color: #218838; border-color: #218838; color: white; }
+            a, #email-address { color: #8ab4f8; }
+            nav ul li a { color: #8ab4f8; }
+            .copy-feedback { color: #81c784; }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Asosiy mazmunga o'tish</a>
+    <header>
+        <h1>Umrbek Obdullayev</h1>
+        <p class="roles">IT talabasi | Senior dasturchi</p>
+        <nav aria-label="Asosiy navigatsiya">
+            <ul>
+                <li><a href="#about">Haqida</a></li>
+                <li><a href="#experience">Tajriba</a></li>
+                <li><a href="#projects">Loyihalar</a></li>
+                <li><a href="#skills">Ko'nikmalar</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main-content">
+        <section id="about">
+            <h2>Portfolioyimga xush kelibsiz <a href="#about" class="section-link" aria-label="Bo'limga doimiy havola" title="Havolani nusxalash">🔗</a></h2>
+            <p>Salom! Men <strong>Umrbek Obdullayev</strong>, ishtiyoqli IT talabasi va 5 yildan ortiq tajribaga ega <strong>Senior dasturchiman</strong>. Murakkab tizimlarni loyihalash, yuqori yuklamali arxitekturalarni qurish va jamoalarni boshqarish bo'yicha boy tajribaga egaman. Men nafaqat kod yozaman, balki biznes muammolariga innovatsion texnik yechimlar topishni yaxshi ko'raman.</p>
+        </section>
+
+        <section id="experience">
+            <h2>Tajriba <a href="#experience" class="section-link" aria-label="Bo'limga doimiy havola" title="Havolani nusxalash">🔗</a></h2>
+            <ul>
+                <li><strong>Senior Software Engineer</strong> @ Tech Corp (2021 - Hozirgi vaqt)
+                    <ul>
+                        <li>Mikroxizmatlar arxitekturasini loyihalash va masshtablashtirish.</li>
+                        <li>Junior dasturchilarga mentorlik qilish va kod sifatini nazorat qilish.</li>
+                    </ul>
+                </li>
+                <li><strong>Full-stack Developer</strong> @ Web Solutions (2019 - 2021)
+                    <ul>
+                        <li>Yuqori yuklamali veb-ilovalarni ishlab chiqish va optimallashtirish.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2>Loyihalar <a href="#projects" class="section-link" aria-label="Bo'limga doimiy havola" title="Havolani nusxalash">🔗</a></h2>
+            <ul>
+                <li><strong>AI Dashboard</strong>: Big Data va Machine Learning modellarini real vaqt rejimida vizuallashtiruvchi analitik platforma. React va D3.js yordamida ishlab chiqilgan.</li>
+                <li><strong>Cloud Infra</strong>: Terraform va Ansible yordamida infratuzilmani kod ko'rinishida (IaC) boshqarish va CI/CD quvurlarini avtomatlashtirish tizimi.</li>
+            </ul>
+        </section>
+
+        <section id="skills">
+            <h2>Ko'nikmalar <a href="#skills" class="section-link" aria-label="Bo'limga doimiy havola" title="Havolani nusxalash">🔗</a></h2>
+            <ul>
+                <li>Full-stack (JS, Python, Go)</li>
+                <li>Cloud (AWS, GCP)</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Aloqa <a href="#contact" class="section-link" aria-label="Bo'limga doimiy havola" title="Havolani nusxalash">🔗</a></h2>
+            <p>Email: <a href="mailto:umrbek.obdullayev@example.com" id="email-address">umrbek.obdullayev@example.com</a>
+                <button type="button" id="copy-email-btn" aria-label="Emailni nusxalash" title="Emailni nusxalash" aria-live="polite">📋 Nusxalash</button>
+            </p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Umrbek Obdullayev</p>
+    </footer>
+    <script>
+        const copyBtn = document.getElementById('copy-email-btn');
+        const emailAddress = document.getElementById('email-address');
+        const originalText = '📋 Nusxalash';
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(emailAddress.textContent).then(() => {
+                copyBtn.textContent = '✅ Nusxalandi!';
+                copyBtn.classList.add('success');
+                copyBtn.setAttribute('aria-label', '✅ Nusxalandi!');
+
+                setTimeout(() => {
+                    copyBtn.textContent = originalText;
+                    copyBtn.classList.remove('success');
+                    copyBtn.setAttribute('aria-label', 'Emailni nusxalash');
+                }, 2000);
+            });
+        });
+
+        document.querySelectorAll('.section-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const url = window.location.origin + window.location.pathname + link.getAttribute('href');
+                navigator.clipboard.writeText(url).then(() => {
+                    const originalTitle = link.getAttribute('title');
+                    const originalLabel = link.getAttribute('aria-label');
+                    link.textContent = '✅';
+                    link.setAttribute('title', 'Nusxalandi!');
+                    link.setAttribute('aria-label', '✅ Nusxalandi!');
+
+                    setTimeout(() => {
+                        link.textContent = '🔗';
+                        link.setAttribute('title', originalTitle);
+                        link.setAttribute('aria-label', originalLabel);
+                    }, 2000);
+
+                    // Still perform the scroll
+                    document.querySelector(link.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+
+        const navLinks = document.querySelectorAll('nav ul li a');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        const isActive = link.getAttribute('href') === `#${entry.target.id}`;
+                        link.classList.toggle('active', isActive);
+                        if (isActive) {
+                            link.setAttribute('aria-current', 'page');
+                        } else {
+                            link.removeAttribute('aria-current');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0, rootMargin: '-20% 0px -70% 0px' });
+        document.querySelectorAll('section[id]').forEach(s => observer.observe(s));
+    </script>
+</body>
+</html>
