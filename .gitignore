@@ -12,3 +12,5 @@
 
 # Backup files
 *.bak
+node_modules/
+server.log
