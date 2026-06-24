@@ -12,3 +12,10 @@
 
 # Backup files
 *.bak
+
+# Node dependencies
+node_modules/
+.pnpm-debug.log
+
+# Local logs
+server.log
