@@ -1,0 +1,17 @@
+{
+  "name": "umrbek-portfolio",
+  "version": "1.0.0",
+  "description": "Umrbek Obdullayev's Personal Portfolio",
+  "type": "module",
+  "main": "index.html",
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^9.0.0",
+    "globals": "^17.6.0",
+    "prettier": "^3.0.0"
+  }
+}
